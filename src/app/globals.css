@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+:root {
+  --bg-black: #080808;
+  --bg-charcoal: #151515;
+  --orange-primary: #ff6a00;
+  --orange-neon: #ff7900;
+  --orange-bright: #ff9500;
+  --orange-light: #ffb15c;
+  --orange-deep: #c74700;
+  --red-neon: #ff2448;
+  --text-white: #ffffff;
+  --text-secondary: #c6c6c6;
+  --whatsapp-dark-glass: rgba(35, 15, 0, 0.78);
+}
+
+@theme inline {
+  --color-background: var(--bg-black);
+  --color-foreground: var(--text-white);
+  --color-brand-black: #080808;
+  --color-brand-charcoal: #151515;
+  --color-brand-orange: #ff6a00;
+  --color-brand-neon-orange: #ff7900;
+  --color-brand-bright-orange: #ff9500;
+  --color-brand-light-orange: #ffb15c;
+  --color-brand-deep-orange: #c74700;
+  --color-brand-red: #ff2448;
+  --color-brand-secondary: #c6c6c6;
+  --font-orbitron: var(--font-orbitron);
+  --font-audiowide: var(--font-audiowide);
+  --font-rajdhani: var(--font-rajdhani);
+  --font-exo2: var(--font-exo2);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #080808;
+  color: #ffffff;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #080808;
+  color: #ffffff;
+  font-family: var(--font-exo2), var(--font-rajdhani), system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Neon Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff6a00 0%, #ff2448 100%);
+  border-radius: 9999px;
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-orbitron), sans-serif;
+}
+
+.font-cyber {
+  font-family: var(--font-audiowide), var(--font-orbitron), sans-serif;
+}
+
+.font-tech {
+  font-family: var(--font-rajdhani), sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-exo2), sans-serif;
+}
+
+/* Subtle readable neon text effects */
+.text-glow-orange {
+  text-shadow: 0 0 12px rgba(255, 106, 0, 0.55),
+    0 0 28px rgba(255, 121, 0, 0.25);
+}
+
+.text-glow-red {
+  text-shadow: 0 0 10px rgba(255, 36, 72, 0.55),
+    0 0 22px rgba(255, 36, 72, 0.22);
+}
+
+.text-glow-white {
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.22);
+}
+
+/* Glowing red & orange divider lines (Video 1 inspiration) */
+.divider-red-glow {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 36, 72, 0.35) 18%,
+    #ff2448 50%,
+    rgba(255, 106, 0, 0.55) 75%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(255, 36, 72, 0.75),
+    0 0 24px rgba(255, 106, 0, 0.35);
+}
+
+.divider-orange-glow {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 106, 0, 0.35) 20%,
+    #ff7900 50%,
+    rgba(255, 36, 72, 0.45) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(255, 121, 0, 0.65);
+}
+
+/* Dark Glassmorphism Panels */
+.glass-dark {
+  background: linear-gradient(
+    145deg,
+    rgba(26, 26, 26, 0.78) 0%,
+    rgba(12, 12, 12, 0.9) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 106, 0, 0.28);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-dark-hover {
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-dark-hover:hover {
+  border-color: rgba(255, 121, 0, 0.7);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75),
+    0 0 28px rgba(255, 106, 0, 0.22),
+    inset 0 1px 0 rgba(255, 177, 92, 0.22);
+}
+
+/* Futuristic Grid Backdrop */
+.bg-cyber-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 106, 0, 0.055) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 36, 72, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Lightweight CSS Keyframes */
+@keyframes pulse-beam {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes scan-horizontal {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes quick-tab-nudge {
+  0%,
+  100% {
+    transform: translateX(0px) translateY(0px);
+    box-shadow: -4px 0 22px rgba(255, 106, 0, 0.4),
+      0 0 18px rgba(255, 36, 72, 0.35);
+  }
+  25% {
+    transform: translateX(-4px) translateY(-2px);
+  }
+  50% {
+    transform: translateX(0px) translateY(-4px);
+    box-shadow: -6px 0 30px rgba(255, 121, 0, 0.75),
+      0 0 24px rgba(255, 36, 72, 0.65);
+  }
+  75% {
+    transform: translateX(-3px) translateY(-1px);
+  }
+}
+
+@keyframes whatsapp-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes whatsapp-border-glow {
+  0%,
+  100% {
+    box-shadow: 0 12px 38px rgba(0, 0, 0, 0.75),
+      0 0 20px rgba(255, 106, 0, 0.5),
+      0 0 42px rgba(255, 149, 0, 0.25),
+      inset 0 1px 1px rgba(255, 177, 92, 0.45);
+  }
+  50% {
+    box-shadow: 0 16px 46px rgba(0, 0, 0, 0.8),
+      0 0 32px rgba(255, 149, 0, 0.85),
+      0 0 58px rgba(255, 106, 0, 0.45),
+      inset 0 1px 2px rgba(255, 255, 255, 0.38);
+  }
+}
+
+.animate-scan-line {
+  animation: scan-horizontal 4.8s linear infinite;
+}
+
+.animate-pulse-beam {
+  animation: pulse-beam 4s ease-in-out infinite;
+}
+
+.animate-quick-tab {
+  animation: quick-tab-nudge 3.6s ease-in-out infinite;
+}
+
+.animate-whatsapp-float {
+  animation: whatsapp-float 4.2s ease-in-out infinite,
+    whatsapp-border-glow 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-line,
+  .animate-pulse-beam,
+  .animate-quick-tab,
+  .animate-whatsapp-float {
+    animation: none;
+  }
+}
